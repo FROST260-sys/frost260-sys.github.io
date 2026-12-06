@@ -27,6 +27,15 @@ Then `node scripts/build-deploy.mjs` and redeploy. The JSON ships to both the ap
 | HilltopAds | banner, popunder | manual | broad inventory |
 | Ezoic / Media.net | display | domain + traffic review | need your own domain |
 
+Affiliate offers use a separate card, so a browser bounty or course link does not pretend to be a display ad:
+
+```bash
+npm run partner -- --url "https://your-affiliate-link" --title "Opera GX" --copy "..." --cta "Get Opera GX"
+npm run partner -- --disable
+```
+
+The card renders on the landing page and the downloads page, carries `rel="sponsored nofollow noopener"`, and hides while disabled. Never put a payment address in this file; the network pays you on its own dashboard.
+
 Self-hosting with third-party snippets: start the server with `AD_ALLOW_NETWORK_ADS=true`; that extends the CSP to `https:` and `'unsafe-inline'`. GitHub Pages has no CSP, so the deployed build needs no flag.
 
 AdSense still pays best per impression but cannot verify a `github.io` subdomain. Until a custom domain points at Pages, run Adsterra or Monetag in the slot and keep AdSense staged.

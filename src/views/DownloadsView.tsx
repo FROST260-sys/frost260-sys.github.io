@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AdSlot } from '../components/AdSlot'
+import { PartnerCard } from '../components/PartnerCard'
 import { copyText } from '../lib/share'
 import type { ViewProps } from '../lib/view-types'
 
@@ -221,6 +222,7 @@ export function DownloadsView({ state, navigate, openModal, notify, consent }: V
         </div>
       </section>
 
+      <PartnerCard />
       <AdSlot consent={consent} pro={state.pro} placement="downloads" onExplore={() => openModal('method')} />
     </div>
   )

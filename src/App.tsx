@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AdSlot, useAdConsent } from './components/AdSlot'
+import { useAdConsent } from './components/AdSlot'
 import { Logo } from './components/Logo'
 import { Modal } from './components/Modal'
 import { Toast } from './components/Toast'
@@ -244,8 +244,7 @@ export default function App() {
 
       {screen !== 'landing' ? (
         <div className="inline-ad-wrap">
-          <AdSlot consent={consent} pro={isPro} onExplore={() => openModal('method')} />
-        </div>
+            </div>
       ) : null}
 
       <footer className="site-footer">

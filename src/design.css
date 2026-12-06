@@ -678,3 +678,11 @@ p { color: var(--paper); }
 .network-ad { display: grid; gap: 8px; padding: 12px; }
 .network-ad .ad-label { margin: 0; }
 .network-ad iframe { width: 100%; border: 0; display: block; background: transparent; color-scheme: light; }
+
+.partner-card { display: flex; align-items: center; gap: 18px; background: #FBF7ED; border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; margin: 24px 0; }
+.partner-mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 600; border-radius: 2px; flex: none; }
+.partner-copy { flex: 1; min-width: 0; }
+.partner-copy h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; margin: 2px 0 2px; }
+.partner-copy p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.partner-copy .ad-label { color: var(--accent); }
+@media (max-width: 760px) { .partner-card { flex-wrap: wrap; } .partner-card .button { width: 100%; justify-content: center; } }

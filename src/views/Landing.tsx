@@ -1,4 +1,5 @@
 import { AdSlot } from '../components/AdSlot'
+import { PartnerCard } from '../components/PartnerCard'
 import { ScoreDial } from '../components/ScoreDial'
 import { roles } from '../data/roles'
 import type { ViewProps } from '../lib/view-types'
@@ -149,6 +150,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
         </div>
       </section>
 
+      <PartnerCard />
       <AdSlot consent={consent} pro={state.pro} placement="landing" onExplore={() => openModal('method')} />
     </>
   )
