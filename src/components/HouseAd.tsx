@@ -10,7 +10,7 @@ export function HouseAd({ onExplore, compact = false }: { onExplore?: () => void
     <section className={'ad-card ' + (compact ? 'ad-compact' : '')} aria-label="Advertising">
       <div className="ad-mark" aria-hidden="true"><span>A</span></div>
       <div className="ad-copy">
-        <p className="ad-label">{hasSponsor ? 'SPONSORED' : 'AD SPACE'}</p>
+        <p className="ad-label">{hasSponsor ? 'Sponsored' : 'Ad space'}</p>
         <h3>{hasSponsor ? name : 'Put your product in front of people thinking about their next move.'}</h3>
         <p>{hasSponsor ? copy : 'Direct sponsor placement. One clear card, no tracking pixels, no pop-ups.'}</p>
       </div>

@@ -1,0 +1,12 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch({ channel: 'chrome' })
+const page = await browser.newPage({ viewport: { width: 1360, height: 900 } })
+await page.goto('https://frost260-sys.github.io/', { waitUntil: 'networkidle' })
+await page.screenshot({ path: 'live-site.png' })
+await page.goto('https://frost260-sys.github.io/downloads.html', { waitUntil: 'networkidle' })
+await page.screenshot({ path: 'live-downloads.png' })
+const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } })
+await mobile.goto('https://frost260-sys.github.io/', { waitUntil: 'networkidle' })
+await mobile.screenshot({ path: 'live-mobile.png' })
+console.log('shots done')
+await browser.close()

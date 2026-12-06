@@ -1,0 +1,13 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch({ channel: 'chrome' })
+const desktop = await browser.newPage({ viewport: { width: 1360, height: 900 } })
+await desktop.goto('http://127.0.0.1:8093/', { waitUntil: 'networkidle' })
+await desktop.screenshot({ path: 'site-desktop.png' })
+await desktop.goto('http://127.0.0.1:8093/downloads.html', { waitUntil: 'networkidle' })
+await desktop.screenshot({ path: 'site-downloads.png' })
+const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } })
+await mobile.goto('http://127.0.0.1:8093/', { waitUntil: 'networkidle' })
+await mobile.screenshot({ path: 'site-mobile.png' })
+const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+console.log(JSON.stringify({ overflow }))
+await browser.close()

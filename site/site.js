@@ -7,11 +7,11 @@
   });
 
   var platforms = [
-    { id: 'windows', label: 'Windows', icon: '⊞', match: /win|windows/i, blurb: 'Desktop build. No installer, no admin rights: unzip and run Adjacent.exe.', steps: ['Download the .zip', 'Right-click → Extract All', 'Open Adjacent.exe', 'SmartScreen: More info → Run anyway'] },
-    { id: 'android', label: 'Android', icon: '▣', match: /\.apk$|android/i, blurb: 'Direct APK. Sideload it or open with your file manager.', steps: ['Download the .apk', 'Open it from Downloads', 'Allow install from this source', 'Open Adjacent'] },
-    { id: 'macos', label: 'macOS', icon: '', match: /mac|darwin|\.dmg$/i, blurb: 'Universal build for Apple silicon and Intel. Drag to Applications.', steps: ['Download the .dmg', 'Drag Adjacent to Applications', 'First launch: right-click → Open', 'Approve in Privacy & Security if asked'] },
-    { id: 'linux', label: 'Linux', icon: '⌘', match: /linux|appimage|\.deb$/i, blurb: 'AppImage for x64 distributions. Mark executable and run.', steps: ['Download the AppImage', 'chmod +x Adjacent-*.AppImage', './Adjacent-*.AppImage', 'No install needed'] },
-    { id: 'ios', label: 'iOS', icon: '◎', match: /\.ipa$|ios/i, blurb: 'TestFlight or App Store build. Requires an Apple developer signing path.', steps: ['Join the TestFlight beta when it opens', 'Install from TestFlight', 'Sign in with the Apple ID you used'] }
+    { id: 'windows', label: 'Windows', icon: 'W', match: /win|windows/i, blurb: 'Desktop build. No installer, no admin rights: unzip and run Adjacent.exe.', steps: ['Download the .zip', 'Right-click → Extract All', 'Open Adjacent.exe', 'SmartScreen: More info → Run anyway'] },
+    { id: 'android', label: 'Android', icon: 'A', match: /\.apk$|android/i, blurb: 'Direct APK. Sideload it or open with your file manager.', steps: ['Download the .apk', 'Open it from Downloads', 'Allow install from this source', 'Open Adjacent'] },
+    { id: 'macos', label: 'macOS', icon: 'M', match: /mac|darwin|\.dmg$/i, blurb: 'Universal build for Apple silicon and Intel. Drag to Applications.', steps: ['Download the .dmg', 'Drag Adjacent to Applications', 'First launch: right-click → Open', 'Approve in Privacy & Security if asked'] },
+    { id: 'linux', label: 'Linux', icon: 'L', match: /linux|appimage|\.deb$/i, blurb: 'AppImage for x64 distributions. Mark executable and run.', steps: ['Download the AppImage', 'chmod +x Adjacent-*.AppImage', './Adjacent-*.AppImage', 'No install needed'] },
+    { id: 'ios', label: 'iOS', icon: 'i', match: /\.ipa$|ios/i, blurb: 'TestFlight or App Store build. Requires an Apple developer signing path.', steps: ['Join the TestFlight beta when it opens', 'Install from TestFlight', 'Sign in with the Apple ID you used'] }
   ];
 
   function platformFor() {

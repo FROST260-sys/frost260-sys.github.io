@@ -9,7 +9,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
   if (!assessment) {
     return (
       <section className="empty-state">
-        <p className="eyebrow">NO SCORE YET</p>
+        <p className="eyebrow">No score yet</p>
         <h1>Start with the work you actually do.</h1>
         <p>Five minutes. A score you can explain. A next move that is closer than a whole new career.</p>
         <button className="button primary" onClick={() => navigate('wizard')}>Score my job <span aria-hidden="true">→</span></button>
@@ -31,7 +31,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
     <div className="score-page">
       <div className="score-hero">
         <div className="score-hero-copy">
-          <p className="eyebrow">YOUR TASK-LEVEL SCORE · {created}</p>
+          <p className="eyebrow">Your task-level score · {created}</p>
           <h1>{assessment.roleTitle}</h1>
           <p className="score-band-line"><span className={'band-dot ' + assessment.band.toLowerCase()} /> {assessment.band} exposure · {assessment.confidence} confidence · ~{hours}h/week</p>
           {prior ? (
@@ -71,7 +71,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
       <div className="driver-grid">
         <section className="panel">
           <div className="panel-head">
-            <div><p className="eyebrow">WHAT IS DRIVING IT</p><h2>The exposed work</h2></div>
+            <div><p className="eyebrow">What is driving it</p><h2>The exposed work</h2></div>
             <span className="panel-note">Top 4 by weight × exposure</span>
           </div>
           <div className="driver-list">
@@ -86,7 +86,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
         </section>
         <section className="panel">
           <div className="panel-head">
-            <div><p className="eyebrow">WHAT PROTECTS YOU</p><h2>The human moat</h2></div>
+            <div><p className="eyebrow">What protects you</p><h2>The human moat</h2></div>
             <span className="panel-note">Top 4 by human margin</span>
           </div>
           <div className="driver-list">
@@ -103,7 +103,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
 
       <div className="work-grid">
         <section className="panel">
-          <div className="panel-head"><div><p className="eyebrow">AUTOMATE FIRST</p><h2>Quick wins</h2></div><span className="panel-note">High exposure, high weight</span></div>
+          <div className="panel-head"><div><p className="eyebrow">Automate first</p><h2>Quick wins</h2></div><span className="panel-note">High exposure, high weight</span></div>
           <ul className="task-chip-list">
             {quickWins.map((task) => (
               <li key={task.id}><span>{task.label}</span><em className={'tag tag-' + task.tag}>{TAG_META[task.tag].short}</em></li>
@@ -112,7 +112,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
           </ul>
         </section>
         <section className="panel">
-          <div className="panel-head"><div><p className="eyebrow">PROTECT FIRST</p><h2>Your moat tasks</h2></div><span className="panel-note">Low exposure, high weight</span></div>
+          <div className="panel-head"><div><p className="eyebrow">Protect first</p><h2>Your moat tasks</h2></div><span className="panel-note">Low exposure, high weight</span></div>
           <ul className="task-chip-list">
             {protect.map((task) => (
               <li key={task.id}><span>{task.label}</span><em className={'tag tag-' + task.tag}>{TAG_META[task.tag].short}</em></li>
@@ -124,7 +124,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
       {next ? (
         <section className="next-move">
           <div>
-            <p className="eyebrow">THE CLOSEST MOVE</p>
+            <p className="eyebrow">The closest move</p>
             <h2>{next.role.title}</h2>
             <p>{next.why}</p>
             <div className="next-move-meta">
@@ -143,7 +143,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
       ) : null}
 
       <section className="note-panel">
-        <p className="eyebrow">READ THIS BEFORE YOU PANIC</p>
+        <p className="eyebrow">Read this before you panic</p>
         <h2>The score is a map, not a verdict.</h2>
         <p>Exposure is not replacement. A task can be automated and the job can still grow. The useful question is which tasks buy you time, which ones carry trust, and which adjacent role pays you to do more of the second kind.</p>
         <button className="text-button" onClick={() => openModal('method')}>Read the method and the limits <span aria-hidden="true">→</span></button>

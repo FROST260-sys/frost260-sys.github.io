@@ -18,3 +18,7 @@ android/.gradle/
 android/app/build/
 android/build/
 ios/App/DerivedData/
+shot-*.png
+site-*.png
+live-*.png
+m-*.png

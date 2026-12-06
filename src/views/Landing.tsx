@@ -16,9 +16,9 @@ const steps = [
 ]
 
 const cards = [
-  { kicker: 'THE SCORE', title: 'An honest read, not a headline', body: 'Task-level exposure with the drivers and the moat in plain sight. Confidence is labeled. Hours are estimated. Nothing hides behind a black box.' },
-  { kicker: 'THE SIMULATOR', title: 'Move the levers before you move your life', body: 'Automate reporting, protect judgment, save the mix. Watch the score respond in real time and compare scenarios side by side.' },
-  { kicker: 'THE PLAN', title: 'Four weeks, sized to your week', body: 'Sprint, steady, or deep. Three tasks a week, one artifact a week, one live conversation a week. A next action always on the screen.' }
+  { kicker: 'The score', title: 'An honest read, not a headline', body: 'Task-level exposure with the drivers and the moat in plain sight. Confidence is labeled. Hours are estimated. Nothing hides behind a black box.' },
+  { kicker: 'The simulator', title: 'Move the levers before you move your life', body: 'Automate reporting, protect judgment, save the mix. Watch the score respond in real time and compare scenarios side by side.' },
+  { kicker: 'The plan', title: 'Four weeks, sized to your week', body: 'Sprint, steady, or deep. Three tasks a week, one artifact a week, one live conversation a week. A next action always on the screen.' }
 ]
 
 const faqs = [
@@ -34,13 +34,12 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="live-dot" /> TASK-LEVEL EXPOSURE · NO LOGIN</p>
+          <p className="eyebrow"><span className="live-dot" /> Task-level exposure · no login</p>
           <h1>Your job is not a prophecy.<br /><span>It is a set of tasks.</span></h1>
           <p className="hero-lede">Adjacent scores the work AI can take, shows the human moat you already have, and maps a 30-day move to a lower-exposure role — with a simulator to test the move before you make it.</p>
           <div className="hero-actions">
             <button className="button primary" onClick={() => navigate('wizard')}>Score my job <span aria-hidden="true">→</span></button>
             <button className="button ghost" onClick={() => openModal('method')}>See the method</button>
-            <button className="text-button hero-download" onClick={() => navigate('downloads')}>Get the app <span aria-hidden="true">↓</span></button>
           </div>
           <div className="hero-meta">
             <span>5 minutes</span><span>{roles.length} roles</span><span>Simulator</span><span>No doom</span>
@@ -48,7 +47,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
         </div>
         <div className="sample-card" aria-label="Sample score card">
           <div className="sample-top">
-            <span className="ad-label">SAMPLE SCORE</span>
+            <span className="ad-label">Sample score</span>
             <span className="sample-pill">Marketing coordinator</span>
           </div>
           <div className="sample-score-row">
@@ -68,7 +67,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
             ))}
           </div>
           <div className="sample-foot">
-            <span>NEXT MOVE</span>
+            <span>Next move</span>
             <strong>Customer success</strong>
             <span className="sample-arrow" aria-hidden="true">↗</span>
           </div>
@@ -77,7 +76,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
 
       <section className="section">
         <div className="section-heading">
-          <p className="eyebrow">HOW IT WORKS</p>
+          <p className="eyebrow">How it works</p>
           <h2>Three steps. One honest map.</h2>
           <p className="section-lede">No resume parsing. No account. No model guessing at your worth. You mark the tasks; the rubric does the rest.</p>
         </div>
@@ -94,7 +93,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
 
       <section className="section split-section">
         <div className="section-heading left">
-          <p className="eyebrow">WHAT YOU GET</p>
+          <p className="eyebrow">What you get</p>
           <h2>A map, a lever, and a plan.</h2>
         </div>
         <div className="benefit-list">
@@ -110,7 +109,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
 
       <section className="section method-strip">
         <div>
-          <p className="eyebrow">THE PRINCIPLE</p>
+          <p className="eyebrow">The principle</p>
           <h2>AI does not replace a person. It eats tasks.</h2>
         </div>
         <div className="method-points">
@@ -122,12 +121,12 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
 
       <section className="section">
         <div className="section-heading">
-          <p className="eyebrow">THE FIRST MOVE</p>
+          <p className="eyebrow">The first move</p>
           <h2>You do not need a new identity.<br />You need the next adjacent role.</h2>
         </div>
         <div className="cta-band">
           <div>
-            <p className="eyebrow">FREE · LOCAL-ONLY</p>
+            <p className="eyebrow">Free · local-only</p>
             <h3>Score the work you actually do.</h3>
             <p>Five minutes. A score you can defend. A plan you can start on Monday.</p>
           </div>
@@ -137,7 +136,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
 
       <section className="section faq-section">
         <div className="section-heading left">
-          <p className="eyebrow">QUESTIONS</p>
+          <p className="eyebrow">Questions</p>
           <h2>The honest answers.</h2>
         </div>
         <div className="faq-list">

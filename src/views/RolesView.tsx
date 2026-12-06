@@ -8,7 +8,7 @@ export function RolesView({ state, setState, navigate, openModal }: ViewProps) {
   if (!assessment) {
     return (
       <section className="empty-state">
-        <p className="eyebrow">NO MAP YET</p>
+        <p className="eyebrow">No map yet</p>
         <h1>Score the work first.</h1>
         <p>The adjacent roles are ranked from your task exposure, not from a generic list.</p>
         <button className="button primary" onClick={() => navigate('wizard')}>Score my job <span aria-hidden="true">→</span></button>
@@ -27,7 +27,7 @@ export function RolesView({ state, setState, navigate, openModal }: ViewProps) {
     <div className="roles-page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">YOUR ADJACENT MOVES</p>
+          <p className="eyebrow">Your adjacent moves</p>
           <h1>Three moves, ranked by distance.</h1>
           <p className="page-lede">Not a new identity. A shorter step. Scored on lower exposure, salary overlap, shared skills, work-shape fit, and demand signal.</p>
         </div>
@@ -41,7 +41,7 @@ export function RolesView({ state, setState, navigate, openModal }: ViewProps) {
             <div className="adjacent-main">
               <div className="adjacent-head">
                 <div>
-                  <p className="ad-label">{match.role.family.toUpperCase()}</p>
+                  <p className="ad-label">{match.role.family}</p>
                   <h2>{match.role.title}</h2>
                 </div>
                 <div className="match-score"><strong>{match.match}%</strong><span>match</span></div>
@@ -64,9 +64,9 @@ export function RolesView({ state, setState, navigate, openModal }: ViewProps) {
               </button>
               {detail === match.role.id ? (
                 <div className="role-detail">
-                  <div><span className="ad-label">PROJECT</span><p>{match.role.project}</p></div>
-                  <div><span className="ad-label">ARTIFACT</span><p>{match.role.artifact}</p></div>
-                  <div><span className="ad-label">OUTREACH</span><p>{match.role.outreach}</p></div>
+                  <div><span className="ad-label">Project</span><p>{match.role.project}</p></div>
+                  <div><span className="ad-label">Artifact</span><p>{match.role.artifact}</p></div>
+                  <div><span className="ad-label">Outreach</span><p>{match.role.outreach}</p></div>
                 </div>
               ) : null}
             </div>
@@ -87,7 +87,7 @@ export function RolesView({ state, setState, navigate, openModal }: ViewProps) {
       ) : null}
 
       <section className="note-panel compact-note">
-        <p className="eyebrow">THE FINE PRINT</p>
+        <p className="eyebrow">The fine print</p>
         <p>Salary ranges are illustrative US base ranges. Demand is a national signal, not a local job count. A match score is a conversation starter, not a guarantee. The plan is the part you control.</p>
         <button className="text-button" onClick={() => openModal('method')}>Method and sources <span aria-hidden="true">→</span></button>
       </section>

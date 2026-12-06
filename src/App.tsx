@@ -221,7 +221,7 @@ export default function App() {
           {hasScore ? <button className={screen === 'tracker' ? 'active' : ''} onClick={() => navigate('tracker')}>Tracker</button> : null}
           <button onClick={() => openModal('method')}>Method</button>
           <button className={screen === 'downloads' ? 'active' : ''} onClick={() => navigate('downloads')}>Downloads</button>
-          <button className={isPro ? 'pro-link active' : 'pro-link'} onClick={() => openModal('pro')}>{isPro ? 'Pro ✓' : 'Pro'}</button>
+          <button className={isPro ? 'pro-link active' : 'pro-link'} onClick={() => openModal('pro')}>{isPro ? 'Pro · active' : 'Pro'}</button>
         </nav>
         <div className="header-actions">
           <button className="button primary small" onClick={() => navigate(hasScore ? 'score' : 'wizard')}>{hasScore ? 'View my score' : 'Score my job'} <span aria-hidden="true">→</span></button>
@@ -267,16 +267,16 @@ export default function App() {
 
       {hasScore ? (
         <nav className="mobile-nav" aria-label="App navigation">
-          <button className={screen === 'score' ? 'active' : ''} onClick={() => navigate('score')}><span aria-hidden="true">◉</span>Score</button>
-          <button className={screen === 'simulator' ? 'active' : ''} onClick={() => navigate('simulator')}><span aria-hidden="true">⇄</span>What-if</button>
-          <button className={screen === 'plan' ? 'active' : ''} onClick={() => navigate('plan')}><span aria-hidden="true">▤</span>Plan</button>
-          <button className={screen === 'interview' ? 'active' : ''} onClick={() => navigate('interview')}><span aria-hidden="true">◈</span>Prep</button>
-          <button className={screen === 'tracker' ? 'active' : ''} onClick={() => navigate('tracker')}><span aria-hidden="true">✓</span>Trail</button>
+          <button className={screen === 'score' ? 'active' : ''} onClick={() => navigate('score')}>Score</button>
+          <button className={screen === 'simulator' ? 'active' : ''} onClick={() => navigate('simulator')}>What-if</button>
+          <button className={screen === 'plan' ? 'active' : ''} onClick={() => navigate('plan')}>Plan</button>
+          <button className={screen === 'interview' ? 'active' : ''} onClick={() => navigate('interview')}>Prep</button>
+          <button className={screen === 'tracker' ? 'active' : ''} onClick={() => navigate('tracker')}>Trail</button>
         </nav>
       ) : null}
 
       {modal === 'pro' ? (
-        <Modal title={isPro ? 'Pro is active.' : 'Ads off. Report on. One payment.'} eyebrow="ADJACENT PRO" onClose={closeModal}>
+        <Modal title={isPro ? 'Pro is active.' : 'Ads off. Report on. One payment.'} eyebrow="Adjacent Pro" onClose={closeModal}>
           {isPro ? (
             <div className="pro-active">
               <p>Ads are off, the clean print report is unlocked, and your plans stay on this device. Thank you for keeping the lights on.</p>
@@ -304,7 +304,7 @@ export default function App() {
       ) : null}
 
       {modal === 'share' ? (
-        <Modal title="Put the score where people can see it." eyebrow="SHARE" onClose={closeModal} wide>
+        <Modal title="Put the score where people can see it." eyebrow="Share" onClose={closeModal} wide>
           <div className="format-toggle" role="group" aria-label="Share format">
             <button className={shareFormat === 'landscape' ? 'active' : ''} onClick={() => setShareFormat('landscape')}>Wide card</button>
             <button className={shareFormat === 'story' ? 'active' : ''} onClick={() => setShareFormat('story')}>Story 9:16</button>
@@ -320,7 +320,7 @@ export default function App() {
       ) : null}
 
       {modal === 'history' ? (
-        <Modal title="Every score you kept." eyebrow="HISTORY" onClose={closeModal} wide>
+        <Modal title="Every score you kept." eyebrow="History" onClose={closeModal} wide>
           {state.history.length ? (
             <div className="history-list full">
               {state.history.map((item) => (
@@ -336,7 +336,7 @@ export default function App() {
       ) : null}
 
       {modal === 'install' ? (
-        <Modal title="Put the bench on your home screen." eyebrow="INSTALL" onClose={closeModal}>
+        <Modal title="Put the bench on your home screen." eyebrow="Install" onClose={closeModal}>
           <div className="prose">
             <p>The web app installs as a real app: home screen icon, full screen, offline shell. On desktop it opens in its own window.</p>
             <p><strong>Chrome / Edge:</strong> menu → Install app.</p>
@@ -351,7 +351,7 @@ export default function App() {
       ) : null}
 
       {modal === 'method' ? (
-        <Modal title="The method, in plain sight." eyebrow="METHOD" onClose={closeModal} wide>
+        <Modal title="The method, in plain sight." eyebrow="Method" onClose={closeModal} wide>
           <div className="prose">
             <p><strong>The unit is the task.</strong> A job title is too blunt. Adjacent asks which tasks fill your week, how much weight each one carries, and how exposed each one is to AI. You can edit every task, weight, and tag before the score is saved.</p>
             <h3>The score</h3>
@@ -372,7 +372,7 @@ export default function App() {
       ) : null}
 
       {modal === 'privacy' ? (
-        <Modal title="Your work stays on your device." eyebrow="PRIVACY" onClose={closeModal}>
+        <Modal title="Your work stays on your device." eyebrow="Privacy" onClose={closeModal}>
           <div className="prose">
             <p>No account. No server-side profile. Your score, task ratings, plan progress, scenarios, tracker, and Pro status are stored in this browser's local storage. Export a backup before clearing browser data or changing devices.</p>
             <p>If ads are enabled, the ad network may set its own cookies or identifiers under its policies and your consent choices. The direct sponsor card is a plain link; it does not load a tracking pixel from us. If you open a sponsor or checkout link, that site's privacy policy applies.</p>
@@ -383,7 +383,7 @@ export default function App() {
       ) : null}
 
       {modal === 'terms' ? (
-        <Modal title="A map, not a guarantee." eyebrow="TERMS" onClose={closeModal}>
+        <Modal title="A map, not a guarantee." eyebrow="Terms" onClose={closeModal}>
           <div className="prose">
             <p>Adjacent provides an educational estimate of task exposure. It is not career counselling, legal advice, financial advice, or a prediction of employment outcomes. You are responsible for the decisions you make with it.</p>
             <p>Salary ranges and demand signals are illustrative. Role packs are curated and may not include your exact job. AI capability changes; the score can age quickly.</p>
@@ -394,7 +394,7 @@ export default function App() {
       ) : null}
 
       {modal === 'reset' ? (
-        <Modal title="Start over?" eyebrow="RESET" onClose={closeModal}>
+        <Modal title="Start over?" eyebrow="Reset" onClose={closeModal}>
           <p className="modal-note">This clears the score, history, scenarios, plan progress, applications, and Pro status stored on this device. It cannot be undone. Export a backup first if you want the trail.</p>
           <div className="share-actions">
             <button className="button ghost" onClick={closeModal}>Keep my data</button>

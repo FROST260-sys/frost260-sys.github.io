@@ -94,7 +94,7 @@ export function Wizard({ state, setState, navigate, notify }: ViewProps) {
 
       {step === 0 ? (
         <section className="wizard-panel">
-          <p className="eyebrow">STEP 1 · THE WORK</p>
+          <p className="eyebrow">Step 1 · the work</p>
           <h1>What do you actually do?</h1>
           <p className="wizard-lede">{roles.length} roles, or build your own task list. The title is only the starting point — you will mark the tasks next.</p>
           <label className="search-field">
@@ -139,14 +139,14 @@ export function Wizard({ state, setState, navigate, notify }: ViewProps) {
 
       {step === 1 && selected ? (
         <section className="wizard-panel">
-          <p className="eyebrow">STEP 2 · THE TASKS</p>
+          <p className="eyebrow">Step 2 · the tasks</p>
           <div className="wizard-title-row">
             <div>
               <h1>Mark the work, not the title.</h1>
               <p className="wizard-lede">{selected.title} · {selected.family} {isCustom ? '· custom list' : '· ' + selectedExposure + ' baseline'} · edit anything</p>
             </div>
             <div className="live-score" aria-live="polite">
-              <span>LIVE SCORE</span>
+              <span>Live score</span>
               <strong className={scored.score >= 60 ? 'high' : scored.score >= 40 ? 'mid' : 'low'}>{scored.score}</strong>
               <small>{scored.band} · about {scored.hours}h/week</small>
             </div>
@@ -216,12 +216,12 @@ export function Wizard({ state, setState, navigate, notify }: ViewProps) {
 
       {step === 2 && selected ? (
         <section className="wizard-panel review-panel">
-          <p className="eyebrow">STEP 3 · THE REVIEW</p>
+          <p className="eyebrow">Step 3 · the review</p>
           <h1>Here is the read.</h1>
           <p className="wizard-lede">Check the inputs before the score. You can go back and change any rating, weight, or tag.</p>
           <div className="review-grid">
             <div className="review-score">
-              <span>YOUR SCORE</span>
+              <span>Your score</span>
               <strong className={scored.score >= 60 ? 'high' : scored.score >= 40 ? 'mid' : 'low'}>{scored.score}</strong>
               <b>{scored.band} exposure</b>
               <small>{scored.confidence} confidence · {tasks.length} tasks · ~{scored.hours}h/week exposed</small>

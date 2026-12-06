@@ -31,7 +31,7 @@ const PLATFORMS: Platform[] = [
   {
     id: 'windows',
     label: 'Windows',
-    icon: '⊞',
+    icon: 'W',
     blurb: 'Signed-capable desktop build. No installer, no admin rights: unzip and run Adjacent.exe.',
     match: /win|windows/i,
     steps: ['Download the .zip', 'Right-click → Extract All', 'Open Adjacent.exe', 'Windows SmartScreen: More info → Run anyway']
@@ -39,7 +39,7 @@ const PLATFORMS: Platform[] = [
   {
     id: 'android',
     label: 'Android',
-    icon: '▣',
+    icon: 'A',
     blurb: 'Direct APK. Sideload it or install with your file manager. Play Store listing is separate.',
     match: /\.apk$|android/i,
     steps: ['Download the .apk', 'Open it from Downloads', 'Allow install from this source when asked', 'Open Adjacent']
@@ -47,7 +47,7 @@ const PLATFORMS: Platform[] = [
   {
     id: 'macos',
     label: 'macOS',
-    icon: '',
+    icon: 'M',
     blurb: 'Universal build for Apple silicon and Intel. Drag to Applications.',
     match: /mac|darwin|\.dmg$/i,
     steps: ['Download the .dmg', 'Open it and drag Adjacent to Applications', 'First launch: right-click → Open', 'Approve in Privacy & Security if prompted']
@@ -55,7 +55,7 @@ const PLATFORMS: Platform[] = [
   {
     id: 'linux',
     label: 'Linux',
-    icon: '⌘',
+    icon: 'L',
     blurb: 'AppImage for x64 distributions. Mark executable and run.',
     match: /linux|appimage|\.deb$/i,
     steps: ['Download the AppImage', 'chmod +x Adjacent-*.AppImage', './Adjacent-*.AppImage', 'No install needed']
@@ -63,7 +63,7 @@ const PLATFORMS: Platform[] = [
   {
     id: 'ios',
     label: 'iOS',
-    icon: '◎',
+    icon: 'i',
     blurb: 'TestFlight or App Store build. Requires an Apple developer signing path.',
     match: /\.ipa$|ios/i,
     steps: ['Join the TestFlight beta when it opens', 'Install from TestFlight', 'Sign in with the Apple ID you used']
@@ -128,8 +128,8 @@ export function DownloadsView({ state, navigate, openModal, notify, consent }: V
     <div className="downloads-page">
       <div className="download-hero">
         <div>
-          <p className="eyebrow"><span className="live-dot" /> DOWNLOADS · FREE · LOCAL-FIRST</p>
-          <h1>Take the bench with you.<br /><span>Same app, every screen.</span></h1>
+          <p className="eyebrow"><span className="live-dot" /> Downloads · free · local-first</p>
+          <h1>Your next move.<br /><span>Same app, every screen.</span></h1>
           <p className="page-lede">The web app runs now in this tab. Native builds carry the same engine offline: score, simulator, plan, tracker, prep. Your data stays on the device. No account, ever.</p>
           <div className="download-cta-row">
             {primaryFile ? (
@@ -150,13 +150,13 @@ export function DownloadsView({ state, navigate, openModal, notify, consent }: V
           {error ? <p className="form-error" role="status">{error} The web app is unaffected.</p> : null}
         </div>
         <div className="download-hero-card">
-          <p className="ad-label">AVAILABLE NOW</p>
+          <p className="ad-label">Available now</p>
           <ul className="platform-status">
             {PLATFORMS.map((platform) => {
               const file = fileFor(files, platform)
               return (
                 <li key={platform.id} className={file ? 'ready' : 'pending'}>
-                  <span className="platform-icon" aria-hidden="true">{platform.icon}</span>
+                  <span className="platform-icon letter" aria-hidden="true">{platform.icon}</span>
                   <div><strong>{platform.label}</strong><small>{file ? size(file.bytes) : platform.id === 'ios' ? 'TestFlight pending' : 'Build pending'}</small></div>
                   <span className="platform-dot" aria-hidden="true" />
                 </li>
@@ -169,7 +169,7 @@ export function DownloadsView({ state, navigate, openModal, notify, consent }: V
 
       <section className="section">
         <div className="section-heading left">
-          <p className="eyebrow">EVERY BUILD</p>
+          <p className="eyebrow">Every build</p>
           <h2>Pick the screen you are on.</h2>
         </div>
         <div className="download-grid">
@@ -178,7 +178,7 @@ export function DownloadsView({ state, navigate, openModal, notify, consent }: V
             return (
               <article className={'download-card ' + (file ? 'ready' : 'pending') + (platform.id === detected ? ' detected' : '')} key={platform.id}>
                 <div className="download-card-head">
-                  <span className="platform-icon big" aria-hidden="true">{platform.icon}</span>
+                  <span className="platform-icon big letter" aria-hidden="true">{platform.icon}</span>
                   <div>
                     <h3>{platform.label}{platform.id === detected ? <em className="detected-tag">your device</em> : null}</h3>
                     <p>{platform.blurb}</p>
@@ -212,7 +212,7 @@ export function DownloadsView({ state, navigate, openModal, notify, consent }: V
       </section>
 
       <section className="note-panel">
-        <p className="eyebrow">NO TRAPDOORS</p>
+        <p className="eyebrow">No trapdoors</p>
         <h2>Same build, same guarantees.</h2>
         <p>Every package runs the same engine as the web app. Local storage only, no account, no telemetry. Pro is one code, checked on the device. If a download is blocked, the web app is not.</p>
         <div className="note-actions">

@@ -21,7 +21,7 @@ export function SimulatorView({ state, setState, navigate, notify }: ViewProps) 
   if (!assessment) {
     return (
       <section className="empty-state">
-        <p className="eyebrow">NO BASELINE YET</p>
+        <p className="eyebrow">No baseline yet</p>
         <h1>The what-if needs a starting point.</h1>
         <p>Score your work first. Then move the sliders and watch what changes.</p>
         <button className="button primary" onClick={() => navigate('wizard')}>Score my job <span aria-hidden="true">→</span></button>
@@ -80,7 +80,7 @@ export function SimulatorView({ state, setState, navigate, notify }: ViewProps) 
     <div className="sim-page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">WHAT-IF SIMULATOR</p>
+          <p className="eyebrow">What-if simulator</p>
           <h1>Move the work. Watch the score.</h1>
           <p className="page-lede">This is not the future. It is a set of decisions you control: what to automate, what to keep, and what to stop pretending is safe.</p>
         </div>
@@ -93,7 +93,7 @@ export function SimulatorView({ state, setState, navigate, notify }: ViewProps) 
       <div className="sim-grid">
         <section className="panel sim-controls">
           <div className="panel-head">
-            <div><p className="eyebrow">THE LEVERS</p><h2>Your task mix</h2></div>
+            <div><p className="eyebrow">The levers</p><h2>Your task mix</h2></div>
             <span className="panel-note">{tasks.length} tasks</span>
           </div>
           <div className="sim-list">
@@ -136,7 +136,7 @@ export function SimulatorView({ state, setState, navigate, notify }: ViewProps) 
           </div>
 
           <div className="panel">
-            <div className="panel-head"><div><p className="eyebrow">SAVE THE MIX</p><h2>Scenarios</h2></div></div>
+            <div className="panel-head"><div><p className="eyebrow">Save the mix</p><h2>Scenarios</h2></div></div>
             <div className="sim-save">
               <input value={label} onChange={(event) => setLabel(event.target.value)} placeholder={'e.g. "automate reporting"' } maxLength={48} />
               <button className="button primary small" onClick={saveScenario}>Save</button>
@@ -168,7 +168,7 @@ export function SimulatorView({ state, setState, navigate, notify }: ViewProps) 
 
           {quick.length ? (
             <div className="panel">
-              <p className="eyebrow">QUICK WINS</p>
+              <p className="eyebrow">Quick wins</p>
               <ul className="task-chip-list">
                 {quick.map((task) => <li key={task.id}><span>{task.label}</span><em className={'tag tag-' + task.tag}>{Math.round(task.exposure * 100)}%</em></li>)}
               </ul>

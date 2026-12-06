@@ -24,7 +24,7 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
   if (!assessment) {
     return (
       <section className="empty-state">
-        <p className="eyebrow">NO TRACKER YET</p>
+        <p className="eyebrow">No tracker yet</p>
         <h1>One score. One move. One trail.</h1>
         <p>Your plan progress and applications live here, on this device.</p>
         <button className="button primary" onClick={() => navigate('wizard')}>Score my job <span aria-hidden="true">→</span></button>
@@ -70,7 +70,7 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
     <div className="tracker-page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">YOUR TRAIL</p>
+          <p className="eyebrow">Your trail</p>
           <h1>Progress you can see.</h1>
           <p className="page-lede">The plan, the applications, and the proof. Nothing leaves this device unless you export it.</p>
         </div>
@@ -91,7 +91,7 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
 
       <section className={'readiness-panel ' + readinessTone(read.score)}>
         <div className="readiness-score">
-          <span className="ad-label">READINESS</span>
+          <span className="ad-label">Readiness</span>
           <strong>{read.score}</strong>
           <em>{read.band}</em>
         </div>
@@ -113,12 +113,12 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
         <div className="tracker-grid">
           <section className="panel tracker-plan">
             <div className="panel-head">
-              <div><p className="eyebrow">THE PLAN</p><h2>{target.title}</h2></div>
+              <div><p className="eyebrow">The plan</p><h2>{target.title}</h2></div>
               <button className="text-button" onClick={() => navigate('plan')}>Open plan <span aria-hidden="true">→</span></button>
             </div>
             {next ? (
               <div className="next-action">
-                <span className="ad-label">NEXT ACTION · {next.week.title}</span>
+                <span className="ad-label">Next action · {next.week.title}</span>
                 <strong>{next.task.label}</strong>
                 <p>{next.task.detail}</p>
                 <button className="button primary small" onClick={() => {
@@ -128,7 +128,7 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
                 }}>Mark done <span aria-hidden="true">✓</span></button>
               </div>
             ) : (
-              <div className="next-action complete"><span className="ad-label">PLAN COMPLETE</span><strong>All four weeks are checked.</strong><p>Now the work is follow-up. Keep the applications warm and the proof visible.</p></div>
+              <div className="next-action complete"><span className="ad-label">Plan complete</span><strong>All four weeks are checked.</strong><p>Now the work is follow-up. Keep the applications warm and the proof visible.</p></div>
             )}
             <div className="tracker-weeks">
               {plan.map((week, index) => {
@@ -147,7 +147,7 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
 
           <section className="panel tracker-apps">
             <div className="panel-head">
-              <div><p className="eyebrow">APPLICATIONS</p><h2>The live list</h2></div>
+              <div><p className="eyebrow">Applications</p><h2>The live list</h2></div>
               <span className="panel-note">{state.tracker.length} saved</span>
             </div>
             <div className="app-form">
@@ -186,7 +186,7 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
       {history.length > 1 ? (
         <section className="panel history-panel">
           <div className="panel-head">
-            <div><p className="eyebrow">HISTORY</p><h2>Every score you kept</h2></div>
+            <div><p className="eyebrow">History</p><h2>Every score you kept</h2></div>
             <span className="panel-note">Local only · last {history.length}</span>
           </div>
           <div className="history-list">
