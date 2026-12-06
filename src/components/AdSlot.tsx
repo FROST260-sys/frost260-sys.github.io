@@ -21,7 +21,8 @@ export function useAdConsent() {
   const [consent, setConsent] = useState<ConsentData>()
   useEffect(() => {
     if (!adConfig.enabled || !permitsBrowserAds(appPlatform()) || navigator.globalPrivacyControl) return
-    if (import.meta.env.VITE_GOOGLE_CMP_ENABLED === 'true' && /^ca-pub-[0-9]{16}$/.test(adConfig.client) && !document.getElementById('adjacent-cmp')) {
+    const cmpEnabled = import.meta.env.VITE_GOOGLE_CMP_ENABLED !== 'false'
+    if (cmpEnabled && /^ca-pub-[0-9]{16}$/.test(adConfig.client) && !document.getElementById('adjacent-cmp')) {
       const script = document.createElement('script')
       script.id = 'adjacent-cmp'
       script.async = true
