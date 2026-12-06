@@ -1,0 +1,21 @@
+{
+  "name": "Adjacent — Know your next move",
+  "short_name": "Adjacent",
+  "description": "Score the work AI can take, find the human moat, and map a 30-day move to a lower-exposure role.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0D0F",
+  "theme_color": "#0B0D0F",
+  "categories": ["business", "productivity", "education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My score", "url": "/#/score", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My plan", "url": "/#/plan", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

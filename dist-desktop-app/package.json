@@ -1,0 +1,11 @@
+{
+  "name": "adjacent",
+  "productName": "Adjacent",
+  "version": "1.0.0",
+  "description": "Task-level AI exposure, a human moat, and a 30-day move.",
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "Adjacent"
+  },
+  "license": "MIT"
+}

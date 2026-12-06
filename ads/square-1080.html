@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Adjacent 1080×1080</title>
+<style>
+  *{box-sizing:border-box}html,body{margin:0;background:#14181d;display:grid;place-items:center;min-height:100vh}
+  .ad{width:1080px;height:1080px;background:#0B0D0F;color:#F4F1E8;font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;position:relative;overflow:hidden;padding:80px;display:flex;flex-direction:column}
+  .ad::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(244,241,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,232,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 10%,black,transparent 70%)}
+  .ad::after{content:"";position:absolute;right:-220px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(216,255,106,.16),transparent 65%)}
+  .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:18px}
+  .mark{width:72px;height:72px;border-radius:16px;background:#D8FF6A;color:#0B0D0F;font-weight:900;font-size:40px;display:grid;place-items:center}
+  .name{font-size:34px;font-weight:800;letter-spacing:-.045em}
+  .lab{font-family:ui-monospace,Consolas,monospace;font-size:13px;letter-spacing:.18em;color:#9AA3AD;text-transform:uppercase;border:1px solid rgba(244,241,232,.2);border-radius:99px;padding:10px 16px}
+  h1{font-size:96px;line-height:.92;letter-spacing:-.06em;margin:90px 0 0;position:relative;z-index:1;max-width:900px}
+  h1 em{font-style:normal;color:#D8FF6A}
+  .mid{display:flex;align-items:flex-end;gap:36px;margin-top:auto;position:relative;z-index:1}
+  .score b{font-size:260px;line-height:.8;letter-spacing:-.08em;color:#D8FF6A;display:block}
+  .score span{font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:.16em;color:#9AA3AD;text-transform:uppercase;display:block;margin-top:8px}
+  .cols{display:grid;gap:16px;padding-bottom:22px;flex:1;max-width:440px}
+  .row{display:grid;gap:6px}
+  .row .t{display:flex;justify-content:space-between;font-size:22px;font-weight:600}
+  .row .t b{font-family:ui-monospace,Consolas,monospace;font-size:17px;color:#9AA3AD}
+  .track{height:10px;border-radius:99px;background:rgba(244,241,232,.1);overflow:hidden}
+  .track i{display:block;height:100%}
+  .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(244,241,232,.16);padding-top:32px;margin-top:54px;position:relative;z-index:1}
+  .next{font-size:24px;color:#9AA3AD}
+  .next strong{color:#F4F1E8;display:block;font-size:34px;letter-spacing:-.03em;margin-top:2px}
+  .cta{background:#D8FF6A;color:#172006;font-weight:800;font-size:26px;padding:22px 30px;border-radius:12px}
+</style>
+</head>
+<body>
+  <div class="ad">
+    <div class="top">
+      <div class="brand"><div class="mark">A</div><div><div class="name">adjacent<span style="color:#D8FF6A">.</span></div></div></div>
+      <div class="lab">Free · no login</div>
+    </div>
+    <h1>Your job is not a prophecy.<br /><em>It is a set of tasks.</em></h1>
+    <div class="mid">
+      <div class="score"><b>62</b><span>of 100 AI exposure</span></div>
+      <div class="cols">
+        <div class="row"><div class="t"><span>Campaign reporting</span><b>80%</b></div><div class="track"><i style="width:80%;background:#FF6B5A"></i></div></div>
+        <div class="row"><div class="t"><span>First-draft copy</span><b>70%</b></div><div class="track"><i style="width:70%;background:#8ECAE6"></i></div></div>
+        <div class="row"><div class="t"><span>Event logistics</span><b>30%</b></div><div class="track"><i style="width:30%;background:#D8FF6A"></i></div></div>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="next">Next move<strong>Customer success</strong></div>
+      <div class="cta">Score yours →</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Adjacent 300×250</title>
+<style>
+  *{box-sizing:border-box}html,body{margin:0;background:#14181d;display:grid;place-items:center;min-height:100vh}
+  .ad{width:300px;height:250px;background:#0B0D0F;color:#F4F1E8;border:1px solid rgba(244,241,232,.16);border-radius:8px;font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;padding:18px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .ad::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(244,241,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,232,.05) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse at 80% 0%,black,transparent 72%)}
+  .top{display:flex;align-items:center;gap:8px;position:relative}
+  .mark{width:28px;height:28px;border-radius:6px;background:#D8FF6A;color:#0B0D0F;font-weight:900;display:grid;place-items:center;font-size:15px}
+  .lab{font-family:ui-monospace,Consolas,monospace;font-size:7px;letter-spacing:.16em;color:#9AA3AD;text-transform:uppercase}
+  h1{font-size:25px;line-height:.98;letter-spacing:-.045em;margin:16px 0 0;position:relative}
+  h1 em{font-style:normal;color:#D8FF6A}
+  .score{display:flex;align-items:baseline;gap:5px;margin-top:auto;position:relative}
+  .score b{font-size:44px;line-height:1;letter-spacing:-.06em;color:#D8FF6A}
+  .score span{font-family:ui-monospace,Consolas,monospace;font-size:8px;letter-spacing:.12em;color:#9AA3AD;text-transform:uppercase}
+  .bar{height:5px;border-radius:99px;background:rgba(244,241,232,.1);margin:8px 0 10px;position:relative;overflow:hidden}
+  .bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#FF6B5A,#D8FF6A)}
+  .cta{background:#D8FF6A;color:#172006;text-align:center;font-weight:800;font-size:11px;padding:9px;border-radius:5px;position:relative}
+  .fine{font-size:7px;color:#9AA3AD;text-align:center;margin-top:6px;position:relative}
+</style>
+</head>
+<body>
+  <div class="ad">
+    <div class="top"><div class="mark">A</div><div class="lab">Adjacent · free score</div></div>
+    <h1>Your job is not a prophecy. <em>It is a set of tasks.</em></h1>
+    <div class="score"><b>62</b><span>/100 AI exposure</span></div>
+    <div class="bar"><i></i></div>
+    <div class="cta">Score my job →</div>
+    <div class="fine">No login · local-only · 5 minutes</div>
+  </div>
+</body>
+</html>
