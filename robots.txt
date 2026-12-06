@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frost260-sys.github.io/sitemap.xml
