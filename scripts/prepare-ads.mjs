@@ -56,4 +56,4 @@ try {
 const robots = 'User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n'
 await writeFile(join(dist, 'robots.txt'), robots, 'utf8')
 
-console.log(config ? 'ads-config.json written (ads configured)' : 'ads-config.json written (ads disabled; house sponsor card will show)')
+console.log(config ? 'ads-config.json written (ads configured)' : 'ads-config.json written (ads disabled; slots render nothing until armed)')

@@ -3,7 +3,7 @@ import type { ConsentData } from './ads'
 import type { AppState } from './storage'
 
 export type Screen = 'landing' | 'wizard' | 'score' | 'roles' | 'plan' | 'tracker' | 'simulator' | 'interview' | 'downloads'
-export type ModalKind = 'pro' | 'share' | 'method' | 'privacy' | 'terms' | 'reset' | 'history' | 'install'
+export type ModalKind = 'pro' | 'share' | 'method' | 'privacy' | 'terms' | 'reset' | 'history' | 'install' | 'account'
 
 export type ViewProps = {
   state: AppState

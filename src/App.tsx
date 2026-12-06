@@ -3,6 +3,7 @@ import { useAdConsent } from './components/AdSlot'
 import { Logo } from './components/Logo'
 import { Modal } from './components/Modal'
 import { Toast } from './components/Toast'
+import { GoogleAccountButton } from './components/GoogleAccountButton'
 import { Landing } from './views/Landing'
 import { Wizard } from './views/Wizard'
 import { ScoreView } from './views/ScoreView'
@@ -12,7 +13,8 @@ import { TrackerView } from './views/TrackerView'
 import { SimulatorView } from './views/SimulatorView'
 import { InterviewView } from './views/InterviewView'
 import { DownloadsView } from './views/DownloadsView'
-import { emptyState, loadState, saveState, touchStreak, type AppState } from './lib/storage'
+import { emptyState, exportState, loadState, parseState, saveState, touchStreak, type AppState } from './lib/storage'
+import { googleEnabled, loadGoogle, loadGoogleBackup, readSession, saveGoogleBackup, signInWithGoogle, signOutGoogle, type GoogleSession } from './lib/google'
 import { matchAdjacent } from './lib/scoring'
 import { copyText, drawShareCard, publicUrl, saveShareImage, shareText, type ShareFormat } from './lib/share'
 import type { ModalKind, Screen, ViewProps } from './lib/view-types'
@@ -51,11 +53,14 @@ export default function App() {
   const [codeError, setCodeError] = useState('')
   const [activating, setActivating] = useState(false)
   const [installPrompt, setInstallPrompt] = useState<InstallPrompt | null>(null)
+  const [googleSession, setGoogleSession] = useState<GoogleSession | null>(() => readSession())
+  const [googleBusy, setGoogleBusy] = useState(false)
   const firstSave = useRef(true)
   const consent = useAdConsent()
 
   const checkout = import.meta.env.VITE_CHECKOUT_URL ?? ''
   const contact = import.meta.env.VITE_CONTACT_EMAIL ?? ''
+  const checkoutReady = Boolean(checkout || contact)
   const proPrice = import.meta.env.VITE_PRO_PRICE ?? '9'
   const isPro = state.pro
 
@@ -63,6 +68,10 @@ export default function App() {
     const onHash = () => setScreen(screenFromHash())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    if (googleEnabled) void loadGoogle().catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -202,6 +211,58 @@ export default function App() {
     notify('Fresh start. Nothing was kept.')
   }
 
+  async function googleSignIn() {
+    if (googleBusy) return
+    setGoogleBusy(true)
+    try {
+      const session = await signInWithGoogle()
+      setGoogleSession(session)
+      notify('Signed in as ' + session.user.email + '.')
+    } catch (error) {
+      notify(error instanceof Error ? error.message : 'Google sign-in failed.')
+    } finally {
+      setGoogleBusy(false)
+    }
+  }
+
+  function googleSignOut() {
+    signOutGoogle(googleSession)
+    setGoogleSession(null)
+    closeModal()
+    notify('Signed out of Google. Your local data stays on this device.')
+  }
+
+  async function googleBackup() {
+    if (!googleSession || googleBusy) return
+    setGoogleBusy(true)
+    try {
+      const at = await saveGoogleBackup(googleSession.token, exportState(state))
+      notify('Backed up to your Google Drive app folder · ' + new Date(at).toLocaleTimeString())
+    } catch (error) {
+      notify(error instanceof Error ? error.message : 'Drive backup failed.')
+    } finally {
+      setGoogleBusy(false)
+    }
+  }
+
+  async function googleRestore() {
+    if (!googleSession || googleBusy) return
+    setGoogleBusy(true)
+    try {
+      const raw = await loadGoogleBackup(googleSession.token)
+      if (!raw) { notify('No backup found in that Google account.'); return }
+      const parsed = parseState(raw)
+      if (!parsed) { notify('That Drive backup is not a valid Adjacent file.'); return }
+      setState(parsed)
+      closeModal()
+      notify('Restored from Google Drive. Your local state was replaced.')
+    } catch (error) {
+      notify(error instanceof Error ? error.message : 'Drive restore failed.')
+    } finally {
+      setGoogleBusy(false)
+    }
+  }
+
   const viewProps: ViewProps = { state, setState, navigate, openModal, notify, consent }
   const hasScore = Boolean(state.assessment)
 
@@ -224,6 +285,7 @@ export default function App() {
           <button className={isPro ? 'pro-link active' : 'pro-link'} onClick={() => openModal('pro')}>{isPro ? 'Pro · active' : 'Pro'}</button>
         </nav>
         <div className="header-actions">
+          <GoogleAccountButton session={googleSession} enabled={googleEnabled} onSignIn={googleSignIn} onOpen={() => openModal('account')} busy={googleBusy} />
           <button className="button primary small" onClick={() => navigate(hasScore ? 'score' : 'wizard')}>{hasScore ? 'View my score' : 'Score my job'} <span aria-hidden="true">→</span></button>
         </div>
       </header>
@@ -242,11 +304,6 @@ export default function App() {
         {screen === 'downloads' ? <DownloadsView {...viewProps} /> : null}
       </main>
 
-      {screen !== 'landing' ? (
-        <div className="inline-ad-wrap">
-            </div>
-      ) : null}
-
       <footer className="site-footer">
         <div className="footer-brand">
           <Logo size={30} />
@@ -261,7 +318,7 @@ export default function App() {
           <button onClick={() => navigate('downloads')}>Downloads</button>
           <button onClick={() => openModal('pro')}>Pro</button>
         </div>
-        <p className="footer-fine">Exposure estimates only. Not career, legal, or financial advice. Local-only by default. Ads keep the free tier alive.</p>
+        <p className="footer-fine">Exposure estimates only. Not career, legal, or financial advice. Your data stays on this device.</p>
       </footer>
 
       {hasScore ? (
@@ -290,8 +347,14 @@ export default function App() {
                 <li>Unlimited saved assessments, scenarios, and plans</li>
                 <li>Backup export and restore</li>
               </ul>
-              <button className="button primary full" onClick={buyPro}>Unlock Pro — {'$' + proPrice} <span aria-hidden="true">→</span></button>
-              <p className="modal-note">Payment is handled by the configured checkout link. The license code is checked on this device; keep the code.</p>
+              {checkoutReady ? (
+                <>
+                  <button className="button primary full" onClick={buyPro}>Unlock Pro — {'$' + proPrice} <span aria-hidden="true">→</span></button>
+                  <p className="modal-note">Payment is handled by the configured checkout link. The license code is checked on this device; keep the code.</p>
+                </>
+              ) : (
+                <p className="pro-setup">Card checkout is not configured yet. Add <code>VITE_CHECKOUT_URL</code> or <code>VITE_CONTACT_EMAIL</code> to enable it; codes still activate below.</p>
+              )}
               <div className="code-box">
                 <label className="field"><span>Already have a code?</span><input value={code} onChange={(event) => { setCode(event.target.value); setCodeError('') }} placeholder="ADJ-XXXX-XXXX-XXXX" autoComplete="off" /></label>
                 <button className="button ghost" onClick={activate} disabled={activating}>{activating ? 'Checking…' : 'Activate'}</button>
@@ -299,6 +362,21 @@ export default function App() {
               {codeError ? <p className="form-error" role="alert">{codeError}</p> : null}
             </>
           )}
+        </Modal>
+      ) : null}
+
+      {modal === 'account' && googleSession ? (
+        <Modal title="Google account" eyebrow="Optional sync" onClose={closeModal}>
+          <div className="google-profile">
+            {googleSession.user.picture ? <img src={googleSession.user.picture} alt="" referrerPolicy="no-referrer" /> : null}
+            <div><strong>{googleSession.user.name}</strong><span>{googleSession.user.email}</span></div>
+          </div>
+          <p className="modal-note">Backups go to the private app data folder in your own Google Drive. No Adjacent server receives them. The token lives in this tab only and expires with the session.</p>
+          <div className="account-actions">
+            <button className="button primary" onClick={googleBackup} disabled={googleBusy}>{googleBusy ? 'Working…' : 'Back up now'}</button>
+            <button className="button ghost" onClick={googleRestore} disabled={googleBusy}>Restore latest</button>
+            <button className="text-button" onClick={googleSignOut}>Sign out</button>
+          </div>
         </Modal>
       ) : null}
 

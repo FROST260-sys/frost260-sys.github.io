@@ -6,6 +6,9 @@ export function HouseAd({ onExplore, compact = false }: { onExplore?: () => void
   const contact = import.meta.env.VITE_CONTACT_EMAIL ?? ''
   const hasSponsor = Boolean(name && url)
 
+  // No placeholder inventory. An empty slot renders nothing.
+  if (!hasSponsor) return null
+
   return (
     <section className={'ad-card ' + (compact ? 'ad-compact' : '')} aria-label="Advertising">
       <div className="ad-mark" aria-hidden="true"><span>A</span></div>
@@ -14,11 +17,7 @@ export function HouseAd({ onExplore, compact = false }: { onExplore?: () => void
         <h3>{hasSponsor ? name : 'Put your product in front of people thinking about their next move.'}</h3>
         <p>{hasSponsor ? copy : 'Direct sponsor placement. One clear card, no tracking pixels, no pop-ups.'}</p>
       </div>
-      {hasSponsor ? (
-        <a className="button ghost small" href={url} target="_blank" rel="sponsored noopener noreferrer">{cta} <span aria-hidden="true">↗</span></a>
-      ) : (
-        <a className="button ghost small" href={contact ? 'mailto:' + contact + '?subject=Adjacent%20sponsor%20slot' : '#method'} onClick={contact ? undefined : (event) => { event.preventDefault(); onExplore?.() }}>{contact ? 'Ask about this slot' : 'How this works'} <span aria-hidden="true">↗</span></a>
-      )}
+      <a className="button ghost small" href={url} target="_blank" rel="sponsored noopener noreferrer">{cta} <span aria-hidden="true">↗</span></a>
     </section>
   )
 }

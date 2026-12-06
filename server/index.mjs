@@ -55,12 +55,12 @@ function headers(response) {
   response.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
   response.setHeader('Content-Security-Policy', [
     "default-src 'self'",
-    "script-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com" + extraScript,
+    "script-src 'self' https://accounts.google.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com" + extraScript,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net" + (networkAds ? " https:" : ''),
+    "img-src 'self' data: blob: https://*.googleusercontent.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net" + (networkAds ? " https:" : ''),
     "font-src 'self' data:",
-    "connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com" + (networkAds ? " https:" : ''),
-    "frame-src https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com 'self'" + extraFrame,
+    "connect-src 'self' https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com" + (networkAds ? " https:" : ''),
+    "frame-src https://accounts.google.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com 'self'" + extraFrame,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
