@@ -22,3 +22,14 @@ shot-*.png
 site-*.png
 live-*.png
 m-*.png
+
+# promo working files
+scripts/promo/frames/
+scripts/promo/raw/
+scripts/promo/sheet*.png
+scripts/promo/final*.png
+scripts/promo/contact.png
+scripts/promo/f1.png
+scripts/promo/f2.png
+scripts/promo/keys.png
+scripts/promo/pair.png
