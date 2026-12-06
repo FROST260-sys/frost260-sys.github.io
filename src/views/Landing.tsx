@@ -149,7 +149,7 @@ export function Landing({ openModal, navigate, consent, state }: ViewProps) {
         </div>
       </section>
 
-      <AdSlot consent={consent} pro={state.pro} onExplore={() => openModal('method')} />
+      <AdSlot consent={consent} pro={state.pro} placement="landing" onExplore={() => openModal('method')} />
     </>
   )
 }

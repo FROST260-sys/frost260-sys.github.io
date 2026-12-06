@@ -184,7 +184,7 @@ export function PlanView({ state, setState, navigate, openModal, notify, consent
         </div>
       </section>
 
-      <AdSlot consent={consent} pro={state.pro} onExplore={() => openModal('method')} />
+      <AdSlot consent={consent} pro={state.pro} placement="plan" onExplore={() => openModal('method')} />
     </div>
   )
 }

@@ -149,7 +149,7 @@ export function ScoreView({ state, navigate, openModal, consent }: ViewProps) {
         <button className="text-button" onClick={() => openModal('method')}>Read the method and the limits <span aria-hidden="true">→</span></button>
       </section>
 
-      <AdSlot consent={consent} pro={state.pro} onExplore={() => openModal('method')} />
+      <AdSlot consent={consent} pro={state.pro} placement="score" onExplore={() => openModal('method')} />
     </div>
   )
 }

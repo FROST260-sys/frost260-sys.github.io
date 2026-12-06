@@ -94,3 +94,37 @@
       if (note) note.textContent = 'The release manifest is not reachable. The web app still works.';
     });
 })();
+
+(function () {
+  var holders = document.querySelectorAll('[data-ad-slot]');
+  if (!holders.length) return;
+  function documentFor(html) {
+    return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<base target="_blank"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}' +
+      'body{display:flex;align-items:center;justify-content:center;min-height:100%}img,iframe{max-width:100%}</style></head><body>' + html + '</body></html>';
+  }
+  fetch('ad-slots.json', { cache: 'no-cache' })
+    .then(function (response) { if (!response.ok) throw new Error('ads'); return response.json(); })
+    .then(function (config) {
+      if (!config || config.enabled !== true || !config.slots) return;
+      holders.forEach(function (holder) {
+        var slot = config.slots[holder.getAttribute('data-ad-slot')] || config.slots.default;
+        if (!slot || typeof slot.html !== 'string' || !slot.html.trim()) return;
+        var band = holder.closest('[data-ad-band]');
+        if (band) band.hidden = false;
+        var label = document.createElement('p');
+        label.className = 'ad-label';
+        label.textContent = slot.label || 'Sponsored';
+        var frame = document.createElement('iframe');
+        frame.title = slot.label || 'Sponsored placement';
+        frame.loading = 'lazy';
+        frame.style.height = Math.min(600, Math.max(50, Number(slot.height) || 250)) + 'px';
+        if (Number(slot.width)) { frame.style.maxWidth = Math.min(1200, Math.max(120, Number(slot.width))) + 'px'; frame.style.margin = '0 auto'; }
+        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms');
+        frame.srcdoc = documentFor(slot.html);
+        holder.appendChild(label);
+        holder.appendChild(frame);
+      });
+    })
+    .catch(function () {});
+})();

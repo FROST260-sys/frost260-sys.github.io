@@ -221,7 +221,7 @@ export function DownloadsView({ state, navigate, openModal, notify, consent }: V
         </div>
       </section>
 
-      <AdSlot consent={consent} pro={state.pro} onExplore={() => openModal('method')} />
+      <AdSlot consent={consent} pro={state.pro} placement="downloads" onExplore={() => openModal('method')} />
     </div>
   )
 }

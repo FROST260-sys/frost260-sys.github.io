@@ -15,6 +15,7 @@
     "desktop:package": "node scripts/package-desktop.mjs",
     "mobile:sync": "npm run build:mobile && cap sync",
     "code": "node scripts/make-code.mjs",
+    "ad:slot": "node scripts/set-ad-slot.mjs",
     "release:manifest": "node scripts/release-manifest.mjs",
     "test": "vitest run",
     "site": "node scripts/preview-site.mjs",

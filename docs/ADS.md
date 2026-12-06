@@ -4,6 +4,35 @@ Everything here is written to run. Copy is final, not a draft.
 
 ---
 
+## 0. Network slots — Adsterra, Monetag, PropellerAds, HilltopAds, any
+
+AdSense is not the only socket. `public/ad-slots.json` holds paste-in snippets from any network and renders each one inside a sandboxed iframe, one frame per placement, so global ad variables cannot collide.
+
+Placements: `landing`, `score`, `plan`, `tracker`, `downloads`, `site`, plus `default` as the fallback.
+
+Arm a slot with the exact code the network dashboard gives you:
+
+```bash
+npm run ad:slot -- --slot score --file adsterra.txt --height 250 --width 728 --label Sponsored
+npm run ad:slot -- --disable
+```
+
+Then `node scripts/build-deploy.mjs` and redeploy. The JSON ships to both the app and the site.
+
+| Network | Formats | Approval | Note |
+|---|---|---|---|
+| Adsterra | banner, social bar, popunder | manual, small sites accepted | low minimum |
+| Monetag | banner, in-page push, vignette | fast | many formats |
+| PropellerAds | banner, push, interstitial | site review | strong pop/push |
+| HilltopAds | banner, popunder | manual | broad inventory |
+| Ezoic / Media.net | display | domain + traffic review | need your own domain |
+
+Self-hosting with third-party snippets: start the server with `AD_ALLOW_NETWORK_ADS=true`; that extends the CSP to `https:` and `'unsafe-inline'`. GitHub Pages has no CSP, so the deployed build needs no flag.
+
+AdSense still pays best per impression but cannot verify a `github.io` subdomain. Until a custom domain points at Pages, run Adsterra or Monetag in the slot and keep AdSense staged.
+
+---
+
 ## 1. The one-line positioning
 
 > Your job is not a prophecy. It is a set of tasks.

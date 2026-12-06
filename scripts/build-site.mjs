@@ -38,6 +38,8 @@ if (withDownloads) {
   }
 }
 
+try { await cp(join(root, 'public', 'ad-slots.json'), join(target, 'ad-slots.json')) } catch {}
+
 await writeFile(join(target, 'robots.txt'), 'User-agent: *\nAllow: /\n', 'utf8')
 await writeFile(join(target, '404.html'), '<!doctype html><meta charset="utf-8"><title>Not found — Adjacent</title><link rel="stylesheet" href="site.css"><main style="padding:80px 24px;max-width:640px;margin:auto"><p class="eyebrow">404</p><h1>That page moved.</h1><p class="lede">The app is still one tap away.</p><a class="btn primary" href="index.html">Back to the site</a></main>', 'utf8')
 

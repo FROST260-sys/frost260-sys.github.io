@@ -172,3 +172,11 @@ footer.site { border-top: 1px solid var(--line); padding: 28px 0 32px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 .brand .brand-mark { margin-right: 9px; }
+
+.ad-band { padding: 0 0 48px; }
+.ad-slot { display: grid; gap: 8px; }
+.ad-slot:empty { display: none; }
+.ad-slot .ad-label { margin: 0; }
+.ad-slot iframe { width: 100%; border: 0; display: block; background: transparent; }
+.network-ad iframe { width: 100%; border: 0; display: block; background: transparent; }
+.network-ad { display: grid; gap: 8px; padding: 12px; }

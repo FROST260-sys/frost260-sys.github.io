@@ -202,7 +202,7 @@ export function TrackerView({ state, setState, navigate, openModal, notify, cons
         </section>
       ) : null}
 
-      <AdSlot consent={consent} pro={state.pro} onExplore={() => openModal('method')} />
+      <AdSlot consent={consent} pro={state.pro} placement="tracker" onExplore={() => openModal('method')} />
     </div>
   )
 }

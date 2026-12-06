@@ -3,6 +3,7 @@ import { adConfig, canRequestAds, type ConsentData } from '../lib/ads'
 import { appPlatform, permitsBrowserAds } from '../lib/platform'
 import { HouseAd } from './HouseAd'
 import { NativeAdSlot } from './NativeAdSlot'
+import { NetworkAdSlot } from './NetworkAdSlot'
 
 type TcfApi = (command: string, version: number, callback: (data: ConsentData, success: boolean) => void, parameter?: number) => void
 
@@ -62,7 +63,7 @@ export function useAdConsent() {
   return consent
 }
 
-function WebAdSlot({ consent, onExplore }: { consent: ConsentData | undefined; onExplore?: () => void }) {
+function WebAdSlot({ consent, onExplore, placement }: { consent: ConsentData | undefined; onExplore?: () => void; placement: string }) {
   const allowed = canRequestAds(adConfig, consent) && !navigator.globalPrivacyControl
   const ref = useRef<HTMLModElement>(null)
   const pushed = useRef(false)
@@ -114,13 +115,13 @@ function WebAdSlot({ consent, onExplore }: { consent: ConsentData | undefined; o
       </section>
     )
   }
-  return <HouseAd onExplore={onExplore} />
+  return <NetworkAdSlot placement={placement} onExplore={onExplore} />
 }
 
-export function AdSlot({ consent, pro, onExplore }: { consent: ConsentData | undefined; pro: boolean; onExplore?: () => void }) {
+export function AdSlot({ consent, pro, onExplore, placement = 'default' }: { consent: ConsentData | undefined; pro: boolean; onExplore?: () => void; placement?: string }) {
   if (pro) return null
   const platform = appPlatform()
   if (platform === 'android' || platform === 'ios') return <NativeAdSlot onExplore={onExplore} />
   if (platform === 'desktop') return <HouseAd onExplore={onExplore} />
-  return <WebAdSlot consent={consent} onExplore={onExplore} />
+  return <WebAdSlot consent={consent} onExplore={onExplore} placement={placement} />
 }
