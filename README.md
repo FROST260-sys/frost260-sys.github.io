@@ -2,6 +2,14 @@
 
 Task-level AI exposure, the human moat you already have, and a 30-day move to a lower-exposure role. Web, Android, iOS, Windows, macOS, Linux. Local-first: no account, no server-side profile.
 
+**Live (free GitHub Pages domain):**
+
+- Tour: https://frost260-sys.github.io/
+- Downloads: https://frost260-sys.github.io/downloads.html
+- App: https://frost260-sys.github.io/app/
+- Windows build: https://github.com/FROST260-sys/frost260-sys.github.io/releases/latest/download/Adjacent-windows-x64.zip
+- Source: https://github.com/FROST260-sys/frost260-sys.github.io
+
 ## Run it
 
 ```bash
@@ -18,6 +26,9 @@ npm run dev        # http://localhost:5174
 | Android / iOS | `npm run mobile:sync` then open `android/` or `ios/` | Capacitor projects |
 | Desktop | `npm run desktop:package` | `releases/desktop/` |
 | Release index | `npm run release:manifest` | `public/releases.json` |
+| Marketing site preview | `npm run site` | `site/` on :8090 |
+| Marketing site bundle | `npm run site:build` | `site-dist/` |
+| Pages bundle (site + app) | `node scripts/build-deploy.mjs` | `dist-deploy/` with app at `/app/` |
 
 Docker one-liner:
 

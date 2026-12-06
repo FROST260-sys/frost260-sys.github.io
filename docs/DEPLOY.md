@@ -1,5 +1,14 @@
 # Deploy a free public site
 
+## Live now
+
+- Tour: https://frost260-sys.github.io/
+- Downloads: https://frost260-sys.github.io/downloads.html
+- App: https://frost260-sys.github.io/app/
+- Repo: https://github.com/FROST260-sys/frost260-sys.github.io
+
+That is a free `github.io` domain. Binaries live on GitHub Releases because Pages caps artifact size.
+
 Two ways to ship. Both end on a free HTTPS address with no server bill.
 
 ## The 60-second version
