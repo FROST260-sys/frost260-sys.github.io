@@ -3,11 +3,12 @@ import { roleById } from '../data/roles'
 import { KIND_META, buildInterview, interviewMarkdown, type QuestionKind } from '../lib/interview'
 import { copyText, saveTextFile } from '../lib/share'
 import { formatSalary, matchAdjacent } from '../lib/scoring'
+import { AdSlot } from '../components/AdSlot'
 import type { ViewProps } from '../lib/view-types'
 
 const kinds: QuestionKind[] = ['behavioral', 'technical', 'role', 'close']
 
-export function InterviewView({ state, navigate, notify }: ViewProps) {
+export function InterviewView({ state, navigate, notify, openModal, consent }: ViewProps) {
   const assessment = state.assessment
   const matches = useMemo(() => assessment ? matchAdjacent(assessment, 3) : [], [assessment])
   const [targetId, setTargetId] = useState<string | null>(state.selectedAdjacent)
@@ -127,6 +128,8 @@ export function InterviewView({ state, navigate, notify }: ViewProps) {
           <button className="text-button" onClick={() => navigate('plan')}>Back to the plan</button>
         </div>
       </section>
+
+      <AdSlot consent={consent} pro={state.pro} placement="interview" onExplore={() => openModal('method')} />
     </div>
   )
 }

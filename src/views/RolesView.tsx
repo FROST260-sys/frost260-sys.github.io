@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { demandLabel, formatSalary, matchAdjacent } from '../lib/scoring'
+import { AdSlot } from '../components/AdSlot'
 import type { ViewProps } from '../lib/view-types'
 
-export function RolesView({ state, setState, navigate, openModal }: ViewProps) {
+export function RolesView({ state, setState, navigate, openModal, consent }: ViewProps) {
   const [detail, setDetail] = useState<string | null>(null)
   const assessment = state.assessment
   if (!assessment) {
@@ -91,6 +92,8 @@ export function RolesView({ state, setState, navigate, openModal }: ViewProps) {
         <p>Salary ranges are illustrative US base ranges. Demand is a national signal, not a local job count. A match score is a conversation starter, not a guarantee. The plan is the part you control.</p>
         <button className="text-button" onClick={() => openModal('method')}>Method and sources <span aria-hidden="true">→</span></button>
       </section>
+
+      <AdSlot consent={consent} pro={state.pro} placement="roles" onExplore={() => openModal('method')} />
     </div>
   )
 }

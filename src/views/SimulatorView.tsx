@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
 import { ScoreDial } from '../components/ScoreDial'
 import { clampExposure, safeMove, scoreTasks, TAG_META, topQuickWins, type AssessmentTask, type Scenario } from '../lib/scoring'
+import { AdSlot } from '../components/AdSlot'
 import type { ViewProps } from '../lib/view-types'
 
 function scenarioId(): string {
   return 'sc-' + Date.now().toString(36)
 }
 
-export function SimulatorView({ state, setState, navigate, notify }: ViewProps) {
+export function SimulatorView({ state, setState, navigate, notify, openModal, consent }: ViewProps) {
   const assessment = state.assessment
   const [tasks, setTasks] = useState<AssessmentTask[]>(() => assessment ? assessment.tasks.map((task) => ({ ...task })) : [])
   const [label, setLabel] = useState('')
@@ -182,6 +183,8 @@ export function SimulatorView({ state, setState, navigate, notify }: ViewProps) 
         <button className="button ghost" onClick={() => navigate('plan')}>Take the safer mix to the plan <span aria-hidden="true">→</span></button>
         <button className="text-button" onClick={() => navigate('score')}>Back to my score</button>
       </div>
+
+      <AdSlot consent={consent} pro={state.pro} placement="simulator" onExplore={() => openModal('method')} />
     </div>
   )
 }
